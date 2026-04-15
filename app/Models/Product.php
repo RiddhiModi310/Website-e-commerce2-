@@ -4,6 +4,8 @@ namespace App\Models;
 
 
 use Illuminate\Database\Eloquent\Model;
+
+use App\Models\Vendor;
 use App\Models\Category;
 
 
@@ -16,5 +18,22 @@ class Product extends Model
     }
 
     protected $primaryKey = 'p_id';
+     //protected $table = 'products';
 
+
+    public function vendor()
+    {
+        return $this->belongsTo(Vendor::class, 'v_id', 'v_id');
+    }
+
+    //recently added this
+
+   // public function vendor()
+//{
+   // return $this->belongsTo(Vendor::class, 'v_id', 'v_id');
+//}
+
+    
+   
+ 
 }

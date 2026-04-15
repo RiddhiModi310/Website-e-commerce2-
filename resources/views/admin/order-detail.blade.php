@@ -15,7 +15,7 @@
                              <div class="card p-4 mt-5">
                        
                                  <div class="row my-5">
-                            <h4>Order Details: Dec 23, 2025. (3 Products)</h4>
+                            <h4>Order Details:  {{ $order->created_at }}</h4>
                         <div class="col-xl-5 col-md-5 mt-3 border border-primary p-3 me-5">
                            
                         <h5 class="text-dark">Customer Information</h5>
@@ -26,19 +26,19 @@
                                         </h6>-->
                                        
                                          <span class="text-dark"><strong>
-                                            Name:</strong> John Deo
+                                            Name:</strong> {{ $order->billing->fullname }}
                                         </span><br>
 
                                         <span class="text-dark"><strong>
-                                        Email:</strong> john@gmail.com
+                                        Email:</strong>  {{ $order->billing->email }}
                                        </span><br>
 
                                         <span class="text-dark"><strong>
-                                        Phone:</strong> +91 789985674
+                                        Phone:</strong> +91  {{ $order->billing->phone }}
                                        </span><br>
 
                                        <span class="text-dark"><strong>
-                                        Shipping Address:</strong> 45 Green Park Apartment, MG Road
+                                        Shipping Address:</strong> {{ $order->billing->address }}
                                        </span>
                                     
                     
@@ -53,24 +53,22 @@
                                          <h5 class="text-dark">Order Summary</h5>
 
                                         <span class="text-dark"><strong>
-                                        Order ID:</strong> 001
+                                        Order ID:</strong> {{ $order->order_no }}
                                        </span><br>
 
                                         <span class="text-dark"><strong>
-                                        Payment Method:</strong> Cash On Delivery
+                                        Payment Method:</strong> {{ $order->payment_mode }}
                                        </span><br>
 
                                        <span class="text-dark"><strong>
                                         Payment Status:</strong> <span class="badge text-bg-success">Completed</span>
                                        </span><br>
 
-                                       <span class="text-dark"><strong>
-                                        Subtotal:</strong> ₹ 1,40,051
-                                       </span><br>
+                                       
 
                                       
 
-                                         <h5 class="text-dark mt-3">Total:  ₹ 1,40,051</h5>
+                                         <h5 class="text-dark mt-3">Total:  ₹ {{ $order->total }}</h5>
                                      
                                        
                         </div>
@@ -151,8 +149,8 @@
             <th class="text-start"><h3>Product</h3></th>
             <th><h3>Price</h3></th>
             <th><h3>Quantity</h3></th>
-            <th><h3>Subtotal</h3></th>
-            <th><h3>Status</h3></th>
+            <th><h3>Total</h3></th>
+            <!--<th><h3>Status</h3></th>-->
             <!-- <th><h3>Action</h3></th>-->
             
         </tr>
@@ -160,26 +158,28 @@
     
     <tbody>
 
+    @foreach($order->items as $item)
+
         <!-- ROW 1 -->
         <tr>
             <td class="text-start">
                 <div class="d-flex align-items-center gap-4">
-                    <img src="{{ asset('assets/images/products/Earrings.avif') }}"
+                    <img src="{{ asset($item->image) }}"
                          style="width:80px; height:80px; object-fit:cover;">
 
-                    <h7 class="mb-0">Nikka Earrings</h7>
+                    <h5 class="mb-0">{{ $item->name }}</h5>
                 </div>
             </td>
 
-            <td>₹ 19034.00</td>
+            <td><h5>₹ {{ $item->price }}</h5></td>
 
-            <td>
-                03
-            </td>
+            <td><h5>
+                {{ $item->qty }}
+            </td></h5>
 
-            <td>₹ 19034.00</td>
+            <td><h5>₹ {{ $item->total }}</h5></td>
 
-             <td><span class="badge text-bg-success">Delivered</td>
+            <!-- <td><span class="badge text-bg-success">Delivered</td>-->
 
             <!--<td>
                 <a href="#" class="btn btn-primary"><i class="fa-solid fa-truck"></i></a>
@@ -191,7 +191,7 @@
         </tr>
 
         <!-- ROW 2 -->
-        <tr>
+        <!--<tr>
             <td class="text-start">
                 <div class="d-flex align-items-center gap-4">
                     <img src="{{ asset('assets/images/products/bracelets.png') }}"
@@ -205,11 +205,11 @@
 
             <td>
                 05
-            </td>
+            </td>-->
 
-             <td>₹ 64577.00</td>
+             <!--<td>₹ 64577.00</td>
 
-              <td><span class="badge text-bg-warning">Shipped</td>
+              <td><span class="badge text-bg-warning">Shipped</td>-->
 
              <!--<td>
                 <a href="#" class="btn btn-primary"><i class="fa-solid fa-truck"></i></a>
@@ -218,10 +218,10 @@
             </td>-->
 
            
-        </tr>
+        <!--</tr>-->
 
         <!-- ROW 3 -->
-        <tr>
+        <!--<tr>
             <td class="text-start">
                 <div class="d-flex align-items-center gap-4">
                     <img src="{{ asset('assets/images/products/Fridge.avif') }}"
@@ -239,7 +239,7 @@
 
             <td>₹ 56440.00</td>
 
-             <td><span class="badge text-bg-danger">Cancelled</td>
+             <td><span class="badge text-bg-danger">Cancelled</td>-->
 
              <!--<td>
                 <a href="#" class="btn btn-primary"><i class="fa-solid fa-truck"></i></a>
@@ -249,9 +249,9 @@
 
 
            
-        </tr>
+        <!--</tr>-->
 
-    
+    @endforeach
 </tbody>
 
 </table>

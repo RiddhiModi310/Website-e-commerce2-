@@ -2,33 +2,40 @@
 
 @push('title')
 
-<title>Order History</title>
+<title>Order history</title>
 
 @endpush
 
+
+
+
+
+
 @section('content')
         
-            <div id="layoutSidenav_content">
+          <div id="layoutSidenav_content">
                 <main>
                     <div class="container-fluid px-4">
                         <div class="row my-5">
-                            <h4>Order Details: Dec 23, 2025. (3 Products)</h4>
+                            <h4>Order Details: {{ $order -> created_at->format('d-m-y') }}</h4>
+
+                            
                         <div class="col-xl-5 col-md-5 mt-3 border border-primary p-3 me-5">
                            
                         <h5 class="text-dark">Billing Address</h5>
 
 
                                         <h6 class="text-dark">
-                                        Reference site about Lorem Ipsum, giving information on its origins.                               
+                                            {{ $billing ->address }}        
                                         </h6>
                                        
 
                                         <span class="text-dark"><strong>
-                                        Email:</strong> john@gmail.com
+                                        Email:</strong> {{ $billing ->email }}
                                        </span><br>
 
                                         <span class="text-dark"><strong>
-                                        Phone:</strong> +91 789985674
+                                        Phone:</strong> {{ $user ->phone }}
                                        </span>
                                     
                     
@@ -43,26 +50,26 @@
                                          <h5 class="text-dark">Order Summary</h5>
 
                                         <span class="text-dark"><strong>
-                                        Order ID:</strong> 001
+                                        Order ID:</strong> {{ $order->order_no}}
                                        </span><br>
 
                                         <span class="text-dark"><strong>
-                                        Payment Method:</strong> Cash On Delivery
+                                        Payment Method:</strong> {{ $order->payment_mode}}
                                        </span><br>
 
-                                       <span class="text-dark"><strong>
-                                        Subtotal:</strong> ₹ 1,40,051
+                                       <!--<span class="text-dark"><strong>
+                                        Subtotal:</strong> ₹ {{ $order->payment_mode}}
                                        </span><br>
 
                                        <span class="text-dark"><strong>
                                         Discount:</strong> 20%
-                                       </span><br>
+                                       </span><br>-->
 
                                         <span class="text-dark"><strong>
                                         Shipping:</strong> Free
                                        </span>
 
-                                         <h5 class="text-dark mt-3">Total:  ₹ 1,40,051</h5>
+                                         <h5 class="text-dark mt-3">Total:  ₹ {{ $order->total}}</h5>
                                      
                                        
                         </div>
@@ -149,31 +156,33 @@
     </thead>
     
     <tbody>
-
+@foreach ($order->items as $order)
         <!-- ROW 1 -->
         <tr>
             <td class="text-start">
                 <div class="d-flex align-items-center gap-4">
-                    <img src="{{ asset('assets/images/products/Earrings.avif') }}"
+                    <img src="{{ asset($order->image)}}"
                          style="width:80px; height:80px; object-fit:cover;">
 
-                    <h7 class="mb-0">Nikka Earrings</h7>
+                    <h5 class="mb-0">{{$order->name}}</h5>
                 </div>
             </td>
 
-            <td>₹ 19034.00</td>
+            <td><h5>₹ {{$order->price}}</h5></td>
 
             <td>
-                03
+                <h5> {{$order->qty}}</h5>
             </td>
 
-            <td>₹ 19034.00</td>
+            <td><h5>₹ {{$order->total}}</h5></td>
 
             
         </tr>
+        @endforeach
+        
 
         <!-- ROW 2 -->
-        <tr>
+        <!--<tr>
             <td class="text-start">
                 <div class="d-flex align-items-center gap-4">
                     <img src="{{ asset('assets/images/products/bracelets.png') }}"
@@ -192,10 +201,10 @@
             <td>₹ 64577.00</td>
 
            
-        </tr>
+        </tr>-->
 
         <!-- ROW 3 -->
-        <tr>
+        <!--<tr>
             <td class="text-start">
                 <div class="d-flex align-items-center gap-4">
                     <img src="{{ asset('assets/images/products/Fridge.avif') }}"
@@ -214,7 +223,7 @@
             <td>₹ 56440.00</td>
 
            
-        </tr>
+        </tr>-->
 
     
 </tbody>
@@ -223,7 +232,7 @@
 </div>
 </div>
 
-                    </div>
+                  </div>
                 </main>
 
 

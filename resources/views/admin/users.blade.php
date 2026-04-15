@@ -6,6 +6,13 @@
 
 @endpush
 
+@php
+    $users = \App\Models\User::with('billing')->get();
+
+@endphp
+
+
+
 @section('content')
         
             <div id="layoutSidenav_content">
@@ -28,19 +35,20 @@
       <th scope="col"><h4>Phone No.</h4></th>
       <th scope="col"><h4>Email</h4></th>
       <th scope="col"><h4>Address</h4></th>
-      <th scope="col"><h4>Status</h4></th>
-      <th scope="col"><h4>Action</h4></th>
+      <!--<th scope="col"><h4>Status</h4></th>
+      <th scope="col"><h4>Action</h4></th>-->
     </tr>
   </thead>
   <tbody>
-    <tr>
 
-       <td><h5>1</h5></td>
-      <td><h5>John Deo</h5></td>
-      <td><h5>+91 4566372837</h5></td>
-       <td><h5>john@gmail.com</h5></td>
-        <td><h5>742 Evergreen Terrace</h5></td>
-        <td><h5>
+  @foreach($users as $user)
+    <tr>
+       <td><h5>{{ $user->user_id }}</h5></td>
+      <td><h5>{{ $user->billing->fullname ?? '-'}}</h5></td>
+      <td><h5>+91 {{ $user->phone }}</h5></td>
+       <td><h5>{{ $user->billing->email ?? '-'}}</h5></td>
+        <td><h5>{{ $user->billing->address ?? '-'}}</h5></td>
+        <!--<td><h5>
           <span class="badge text-bg-success">Unblock</span>
         </h5></td>
 
@@ -49,10 +57,10 @@
       
        <a href="#" class="btn btn-success"><i class="fa-solid fa-shield"></i></a>
        <a href="{{url('vendor/order-detail')}}" class="btn btn-danger"><i class="fa-solid fa-ban"></i></a>
-        </td>
+        </td>-->
     </tr>
 
-    <tr>
+    <!--<tr>
 
        <td><h5>2</h5></td>
       <td><h5>Michael Smith</h5></td>
@@ -146,7 +154,7 @@
         <a href="#" class="btn btn-success"><i class="fa-solid fa-shield"></i></a>
        <a href="{{url('vendor/order-detail')}}" class="btn btn-danger"><i class="fa-solid fa-ban"></i></a>
         </td>
-    </tr>
+    </tr>-->
 
 
 
@@ -160,7 +168,7 @@
 
     
 
-    
+    @endforeach
 
     
     

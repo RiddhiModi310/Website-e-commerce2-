@@ -13,6 +13,10 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+     protected $primaryKey = 'user_id';
+    public $incrementing = true;
+   protected $keyType = 'int';
+
     /**
      * The attributes that are mass assignable.
      *
@@ -23,6 +27,8 @@ class User extends Authenticatable
         'email',
         'password',
         'phone',
+        'is_login',
+
     ];
 
     /**
@@ -47,4 +53,8 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+        public function billing(){
+            return $this->hasOne(\App\Models\Billing::class, 'user_id', 'user_id');
+        }
+     
 }

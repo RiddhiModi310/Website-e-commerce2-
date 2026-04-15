@@ -20,7 +20,7 @@
                                        <h5 class="text-dark">Total orders</h5>
                                     </div>
                                     <div class="mb-4">
-                                       <h2 class="text-center text-dark">15</h2>
+                                       <h2 class="text-center text-dark">{{ $totalOrders }}</h2>
                                       
                                     </div>
                                 </div>
@@ -32,7 +32,7 @@
                                        <h5 class="text-dark">Total Sale</h5>
                                     </div>
                                     <div class="mb-4">
-                                       <h2 class="text-center text-dark">₹ 23444.00</h2>
+                                       <h2 class="text-center text-dark">₹ {{ number_format($totalSale, 2) }}</h2>
                                     </div>
                                 </div>
                             </div>
@@ -43,7 +43,7 @@
                                        <h5 class="text-dark">Pending orders</h5>
                                     </div>
                                     <div class="mb-4">
-                                       <h2 class="text-center text-dark">3</h2>
+                                       <h2 class="text-center text-dark">{{ $pendingOrders }}</h2>
                                     </div>
                                 </div>
                             </div>
@@ -77,17 +77,28 @@
     </tr>
   </thead>
   <tbody>
+    @foreach($orders as $order)
     <tr>
-      <th scope="row"><h4>001</h4></th>
-      <td><h4>25-12-2025</h4>></td>
-      <td><h4>₹ 1,40,051</h4></td>
+      <th scope="row"><h4>{{ $order->order_no }}</h4></th>
+      <td><h4>{{ $order->created_at }}</h4></td>
+      <td><h4>₹ {{ $order->total }}</h4></td>
       <td>
-       <span class="badge rounded-pill text-bg-warning">Processing</span>
-       <a href="{{url('vendor/orders')}}" class="text-decoration-none" class="mx-2">View details</a>
+         @php
+                $statusClass=match($order->status){
+                    'Pending' => 'text-bg-secondary',
+                    'processing' => 'text-bg-warning',
+                    'On the way' => 'text-bg-info',
+                    'delivered' => 'text-bg-success',
+                    'pending' => 'text-bg-secondary',
+                    
+                }
+        @endphp
+       <span class="badge rounded-pill {{  $statusClass }}">{{ $order->status }}</span>
+       <a href="{{url('vendor/order-detail/' .$order->order_id)}}" class="text-decoration-none" class="mx-2">View details</a>
       </td>
     </tr>
 
-     <tr>
+     <!--<tr>
       <th scope="row"><h4>002</h4></th>
       <td><h4>26-12-2025</h4>></td>
       <td><h4>₹ 24333.00</h4></td>
@@ -105,8 +116,8 @@
        <span class="badge rounded-pill text-bg-success">Delivered</span>
        <a href="{{url('vendor/order-detail')}}" class="text-decoration-none" class="mx-2">View details</a>
       </td>
-    </tr>
-    
+    </tr>-->
+    @endforeach
   </tbody>
 
                                     </table>

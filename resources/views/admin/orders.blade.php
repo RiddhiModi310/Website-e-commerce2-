@@ -6,6 +6,11 @@
 
 @endpush
 
+@php
+   $orders = App\Models\Order::with('billing', 'items.product.category')->get();
+@endphp
+
+
 @section('content')
         
             <div id="layoutSidenav_content">
@@ -17,6 +22,7 @@
                                         <h2>
                                             Orders
                                         </h2>
+                                       
                                     </div>
                                     <div class="mt-4">
                                         <table id="datatablesSimple">
@@ -25,27 +31,49 @@
       <th scope="col"><h4>Order ID</h4></th>
       <th scope="col"><h4>Customer Name</h4></th>
       <th scope="col"><h4>Total</h4></th>
+       <th scope="col"><h4>Comission</h4></th>
       <th scope="col"><h4>Status</h4></th>
       <th scope="col"><h4>Action</h4></th>
     </tr>
   </thead>
   <tbody>
+    @foreach($orders as $order)
     <tr>
-      <th scope="row"><h5>001</h5></th>
-      <td><h5>John Deo</h5></td>
-      <td><h5>₹ 1,40,051</h5></td>
+      <th scope="row"><h5>{{ $order->order_no }}</h5></th>
+      <td><h5>{{ $order->billing->fullname ?? '-' }}</h5></td>
+      <td><h5>₹ {{ $order->total }}</h5></td>
+      <td><h5>
+        @php
+        $commisionTotal = 0;
+
+        foreach ($order->items as $item){
+          $product = $item->product;
+          $commisionPercent = $product->category->c_commision ?? 0;
+          $commisionTotal += ($item->total *  $commisionPercent) / 100;
+        }
+        @endphp
+       {{ number_format($commisionTotal, 2) }}
+      </h5></td>
       <td>
-       <span class="badge rounded-pill text-bg-warning">Pending</span>
+        @php
+        $statusClass = match($order->status){
+          'Pending' => 'text-bg-secondary',
+          'processing' => 'text-bg-warning',
+          'On the way' => 'text-bg-info',
+          'delivered' => 'text-bg-success',
+        }
+        @endphp
+       <span class="badge rounded-pill {{ $statusClass }}">{{ $order->status }}</span>
        
       </td>
       <td>
        <!--<a href="#" class="btn btn-primary"><i class="fa-solid fa-truck"></i></a>
        <a href="#" class="btn btn-success"><i class="fa-solid fa-check"></i></a>-->
-       <a href="{{url('admin/order-detail')}}" class="btn btn-warning"><i class="fa-solid fa-eye"></i></a>
+       <a href="{{url('admin/order-detail/' .$order->order_id)}}" class="btn btn-warning"><i class="fa-solid fa-eye"></i></a>
         </td>
     </tr>
 
-     <tr>
+     <!--<tr>
       <th scope="row"><h5>002</h5></th>
       <td><h5>Smith Johson</h5></td>
       <td><h5>₹ 299990</h5></td>
@@ -53,10 +81,10 @@
        <span class="badge rounded-pill text-bg-info">Delieverd</span>
        
       </td>
-      <td>
+      <td>-->
        <!--<a href="#" class="btn btn-primary"><i class="fa-solid fa-truck"></i></a>
        <a href="#" class="btn btn-success"><i class="fa-solid fa-check"></i></a>-->
-       <a href="{{url('admin/order-detail')}}" class="btn btn-warning"><i class="fa-solid fa-eye"></i></a>
+       <!--<a href="{{url('admin/order-detail')}}" class="btn btn-warning"><i class="fa-solid fa-eye"></i></a>
         </td>
     </tr>
 
@@ -68,10 +96,10 @@
        <span class="badge rounded-pill text-bg-warning">Pending</span>
        
       </td>
-      <td>
+      <td>-->
        <!--<a href="#" class="btn btn-primary"><i class="fa-solid fa-truck"></i></a>
        <a href="#" class="btn btn-success"><i class="fa-solid fa-check"></i></a>-->
-       <a href="{{url('admin/order-detail')}}" class="btn btn-warning"><i class="fa-solid fa-eye"></i></a>
+       <!--<a href="{{url('admin/order-detail')}}" class="btn btn-warning"><i class="fa-solid fa-eye"></i></a>
         </td>
     </tr>
 
@@ -83,10 +111,10 @@
        <span class="badge rounded-pill text-bg-warning">Pending</span>
        
       </td>
-      <td>
+      <td>-->
        <!--<a href="#" class="btn btn-primary"><i class="fa-solid fa-truck"></i></a>
        <a href="#" class="btn btn-success"><i class="fa-solid fa-check"></i></a>-->
-       <a href="{{url('admin/order-detail')}}" class="btn btn-warning"><i class="fa-solid fa-eye"></i></a>
+       <!--<a href="{{url('admin/order-detail')}}" class="btn btn-warning"><i class="fa-solid fa-eye"></i></a>
         </td>
     </tr>
 
@@ -99,10 +127,10 @@
        <span class="badge rounded-pill text-bg-info">On the way</span>
        
       </td>
-      <td>
+      <td>-->
        <!--<a href="#" class="btn btn-primary"><i class="fa-solid fa-truck"></i></a>
        <a href="#" class="btn btn-success"><i class="fa-solid fa-check"></i></a>-->
-       <a href="{{url('admin/order-detail')}}" class="btn btn-warning"><i class="fa-solid fa-eye"></i></a>
+       <!--<a href="{{url('admin/order-detail')}}" class="btn btn-warning"><i class="fa-solid fa-eye"></i></a>
         </td>
     </tr>
 
@@ -114,10 +142,10 @@
        <span class="badge rounded-pill text-bg-warning">Pending</span>
        
       </td>
-      <td>
+      <td>-->
        <!--<a href="#" class="btn btn-primary"><i class="fa-solid fa-truck"></i></a>
        <a href="#" class="btn btn-success"><i class="fa-solid fa-check"></i></a>-->
-       <a href="{{url('admin/order-detail')}}" class="btn btn-warning"><i class="fa-solid fa-eye"></i></a>
+       <!--<a href="{{url('admin/order-detail')}}" class="btn btn-warning"><i class="fa-solid fa-eye"></i></a>
         </td>
     </tr>
 
@@ -129,10 +157,10 @@
        <span class="badge rounded-pill text-bg-warning">Pending</span>
        
       </td>
-      <td>
+      <td>-->
        <!--<a href="#" class="btn btn-primary"><i class="fa-solid fa-truck"></i></a>
        <a href="#" class="btn btn-success"><i class="fa-solid fa-check"></i></a>-->
-       <a href="{{url('admin/order-detail')}}" class="btn btn-warning"><i class="fa-solid fa-eye"></i></a>
+       <!--<a href="{{url('admin/order-detail')}}" class="btn btn-warning"><i class="fa-solid fa-eye"></i></a>
         </td>
     </tr>
 
@@ -144,12 +172,12 @@
        <span class="badge rounded-pill text-bg-warning">Pending</span>
        
       </td>
-      <td>
+      <td>-->
        <!--<a href="#" class="btn btn-primary"><i class="fa-solid fa-truck"></i></a>
        <a href="#" class="btn btn-success"><i class="fa-solid fa-check"></i></a>-->
-       <a href="{{url('admin/order-detail')}}" class="btn btn-warning"><i class="fa-solid fa-eye"></i></a>
+       <!--<a href="{{url('admin/order-detail')}}" class="btn btn-warning"><i class="fa-solid fa-eye"></i></a>
         </td>
-    </tr>
+    </tr>-->
 
     
 
@@ -157,7 +185,7 @@
 
     
 
-    
+    @endforeach
     
   </tbody>
 </table>

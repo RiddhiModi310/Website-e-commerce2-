@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use App\Models\Vendor;
+use App\Models\Order;
 
 class VendorController extends Controller
 {
@@ -71,8 +72,34 @@ class VendorController extends Controller
     return view('vendor/forget');
     }
 
-    public function index(){
-    return view('vendor/index');
+    public function index()
+    {
+        $vendorId = session('vendorId');
+
+        $orders = Order::whereHas('items.product', function ($query) use ($vendorId) {
+                $query->where('v_id', $vendorId);
+            })
+            ->with([
+                'items' => function ($query) use ($vendorId) {
+                    $query->whereHas('product', function ($q) use ($vendorId) {
+                        $q->where('v_id', $vendorId);
+                    })->with('product');
+                }
+            ])
+            ->take(5)
+            ->get();
+
+            $allOrders = Order::whereHas('items.product', function ($query) use ($vendorId) {
+                $query->where('v_id', $vendorId);
+            })->get();
+
+
+            $totalOrders = $allOrders->count();
+            $totalSale = $allOrders->sum('total');
+            $pendingOrders = $allOrders->where('status', 'Pending')->count();
+             return view('vendor.index', compact('orders', 'totalOrders', 'totalSale', 'pendingOrders'));
+
+    //return view('vendor/index');
     }
 
     public function addproduct(){
@@ -89,10 +116,22 @@ class VendorController extends Controller
 
     public function orders(){
     return view('vendor/orders');
+
     }
 
-     public function orderdetail(){
-    return view('vendor/order-detail');
+     public function orderdetail($id)
+     {
+             $vendorId = session('vendorId');
+             $order = Order::with(['billing'])->findOrFail($id);
+
+             $orderItems = $order->items()
+             ->whereHas('product', function ($query) use ($vendorId){
+                $query->where('v_id', $vendorId);
+             })
+             ->with('product')
+             ->get();
+
+            return view('vendor/order-detail', compact('order','orderItems'));
     }
 
      public function users(){
@@ -152,4 +191,51 @@ class VendorController extends Controller
 
        return redirect('vendor/profile')->with('msg','Your Profile Updated Successfully!');
     }
+
+    public function processing($id)
+    {
+        $order = Order::findOrFail($id);
+        $order->status = 'processing';
+        $order->save();
+
+        return redirect()->back()->with('success', 'Order is in processing');
+    }
+
+    public function ontheway($id)
+    {
+        $order = Order::findOrFail($id);
+        $order->status = 'On the way';
+        $order->save();
+
+        return redirect()->back()->with('success', 'Your is on the way');
+    }
+
+    public function delivered($id)
+    {
+        $order = Order::findOrFail($id);
+        $order->status = 'delivered';
+        $order->save();
+
+        return redirect()->back()->with('success', 'Your order is delivered');
+    }
+
+    public function verify($id)
+    {
+        $vendor = Vendor::findOrFail($id);
+        $vendor->status = 'verified';
+        $vendor->save();
+
+        return redirect()->back()->with('success', 'Vendor Verified Successfully');
+    }
+
+     public function unverify($id)
+    {
+        $vendor = Vendor::findOrFail($id);
+        $vendor->status = 'unverified';
+        $vendor->save();
+
+         return redirect()->back()->with('success', 'Vendor Unverified Successfully');
+    }
+
+    
 }

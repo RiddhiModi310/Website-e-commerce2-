@@ -1,3 +1,13 @@
+@php
+            $user = auth()->user();
+            $billing = null;
+            if($user && $user->is_login){
+            $billing = \App\Models\Billing::where('user_id', $user->getKey())->first();
+            }
+
+@endphp
+
+
 <div id="layoutSidenav">
             <div id="layoutSidenav_nav">
                 <nav class="sb-sidenav accordion sb-sidenav-dark" id="sidenavAccordion">
@@ -12,11 +22,11 @@
                             
                             
                             
-                            <a class="nav-link" href="{{url('order-history')}}">
+                            <a class="nav-link" href="{{url('user/order-history/' .$user->user_id)}}">
                                 <div class="sb-nav-link-icon"><i class="fa-regular fa-clock"></i></div>
                                 Order History
                             </a>
-                            <a class="nav-link" href="{{url('settings')}}">
+                            <a class="nav-link" href="{{url('user/settings/' .$user->user_id)}}">
                                 <div class="sb-nav-link-icon"><i class="fa-solid fa-gear"></i></div>
                                 Settings
                             </a>
@@ -27,7 +37,7 @@
                     </div>
                     <div class="sb-sidenav-footer">
                         <div class="small">Logged in as:</div>
-                        John Deo
+                        {{$billing->fullname}}
                     </div>
                 </nav>
             </div>

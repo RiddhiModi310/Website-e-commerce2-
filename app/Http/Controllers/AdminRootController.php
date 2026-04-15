@@ -2,6 +2,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+
+use App\Models\Order;
 use Illuminate\Http\Request;
 
 class AdminRootController extends Controller
@@ -23,10 +25,14 @@ class AdminRootController extends Controller
     }
 
     public function orders(){
+
         return view('admin/orders');
     }
 
-    public function orderdetail(){
-        return view('admin/order-detail');
+    public function orderdetail($id){
+
+     $order = Order::with('billing', 'items', 'user')->findOrFail($id);
+    return view('admin.order-detail', compact('order'));
+       // return view('admin/order-detail');
     }
 }

@@ -30,22 +30,44 @@
     </tr>
   </thead>
   <tbody>
+ 
+   @forelse ($orders as $order)
+
+
     <tr>
-      <th scope="row"><h5>001</h5></th>
-      <td><h5>John Deo</h5></td>
-      <td><h5>₹ 1,40,051</h5></td>
+      <th scope="row"><h5>{{ $order->order_no }}</h5></th>
+      <td><h5>{{ $order->billing?->fullname }}</h5></td>
+      <td><h5>₹ {{ $order->total }}</h5></td>
       <td>
-       <span class="badge rounded-pill text-bg-warning">Pending</span>
+        @php
+                $statusClass=match($order->status){
+                    'Pending' => 'text-bg-secondary',
+                    'processing' => 'text-bg-warning',
+                    'On the way' => 'text-bg-info',
+                    'delivered' => 'text-bg-success',
+                    'pending' => 'text-bg-secondary',
+                    
+                }
+        @endphp
+       <span class="badge rounded-pill {{$statusClass}}">{{ $order->status }}</span>
        
       </td>
       <td>
-       <a href="#" class="btn btn-primary"><i class="fa-solid fa-truck"></i></a>
-       <a href="#" class="btn btn-success"><i class="fa-solid fa-check"></i></a>
-       <a href="{{url('vendor/order-detail')}}" class="btn btn-warning"><i class="fa-solid fa-eye"></i></a>
+      
+        @if ($order->status != 'delivered')
+       <a href="{{ route('order.processing', $order->order_id)}}" class="btn btn-secondary" title="Processing"><i class="fa-solid fa-arrows-rotate"></i></a>
+       <a href="{{ route('order.ontheway', $order->order_id)}}" class="btn btn-primary" title="On the way"><i class="fa-solid fa-truck"></i></a>
+       @endif
+       <a href="{{ route('order.delivered', $order->order_id)}}" class="btn btn-success" title="Delivered"><i class="fa-solid fa-check"></i></a>
+       <a href="{{url('vendor/order-detail/' .$order->order_id)}}" class="btn btn-warning"><i class="fa-solid fa-eye"></i></a>
+
+     
         </td>
     </tr>
 
-     <tr>
+    @empty
+
+     <!--<tr>
       <th scope="row"><h5>002</h5></th>
       <td><h5>Smith Johson</h5></td>
       <td><h5>₹ 299990</h5></td>
@@ -149,13 +171,13 @@
        <a href="#" class="btn btn-success"><i class="fa-solid fa-check"></i></a>
        <a href="{{url('vendor/order-detail')}}" class="btn btn-warning"><i class="fa-solid fa-eye"></i></a>
         </td>
-    </tr>
+    </tr>-->
 
     
 
-    
+      @endforelse
 
-    
+   
 
     
     

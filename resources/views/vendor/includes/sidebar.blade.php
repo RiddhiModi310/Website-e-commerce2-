@@ -28,10 +28,10 @@
                                 Orders
                             </a>
 
-                             <a class="nav-link" href="{{url('vendor/users')}}">
+                             <!--<a class="nav-link" href="{{url('vendor/users')}}">
                                 <div class="sb-nav-link-icon"><i class="fa-regular fa-user"></i></div>
                                 Users
-                            </a>
+                            </a>-->
 
                             <a class="nav-link" href="{{url('vendor/profile')}}">
                                 <div class="sb-nav-link-icon"><i class="fa-regular fa-address-card"></i></div>

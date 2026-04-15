@@ -1,6 +1,7 @@
 @php
 use App\Models\Category;
 $category= Category::where('p_c_id',0)->get();
+$user = auth()->user();
 @endphp
 
 
@@ -40,7 +41,19 @@ $category= Category::where('p_c_id',0)->get();
      
          <a href="{{url('vendor/signup')}}" target="_blank" class="text-decoration-none text-light">Become a Seller</a>
       <!--<a href="{{url('cart-list/product')}}" class="btn theme-green-btn text-light ms-1 rounded-pill px-3 py-2"><i class="fa-solid fa-cart-shopping"></i> Cart</a>-->
-      <a href="{{url('login')}}" class="btn theme-orange-btn text-light ms-1 rounded-pill px-3 py-2"><i class="fa-solid fa-user"></i> Login</a>
+
+      @if ($user && $user->is_login)
+
+     <a href="{{ route('user.dashboard') }}" class="btn theme-orange-btn text-light ms-1 rounded-pill px-3 py-2">
+    <i class="fa-solid fa-user"></i> Dashboard
+      </a>
+
+      @else
+      
+      
+       <a href="{{url('login')}}" class="btn theme-orange-btn text-light ms-1 rounded-pill px-3 py-2"><i class="fa-solid fa-user"></i> Login</a>
+
+       @endif
        <a href="{{url('cart-list/product')}}" class="position-absolute mt-1 mx-2"><i class="fa-solid fa-2x fa-cart-shopping text-white"></i>
        <span id="cart-count" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0
        </a>
